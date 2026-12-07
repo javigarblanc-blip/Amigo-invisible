@@ -183,7 +183,6 @@ input:hover,select:hover{border-color:var(--gold)}
 </div>
 <div class="meta" id="meta"></div>
 <p class="hint">Guárdalo en secreto 🤫</p>
-<a class="new" href="#" id="newl">Organizar mi propio sorteo</a>
 </section>
 
 <script>
@@ -272,7 +271,6 @@ function show(o){
     $('meta').innerHTML=(o.b?`<span>Presupuesto: ${esc(o.b)}</span>`:'')+(o.d?`<span>Entrega: ${esc(fdate(o.d))}</span>`:'');}
 }
 $('boxb').onclick=()=>{$('stage').classList.add('open');$('hint').classList.add('hide')};
-$('newl').onclick=e=>{e.preventDefault();$('ci').value='';if(location.hash)location.hash='';show(null)};
 window.addEventListener('hashchange',route);
 
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
