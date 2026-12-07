@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo invisible</title>
+<meta name="claude:search" content="Organizador de amigo invisible navideño. Escribe los nombres y móviles de los participantes, haz el sorteo y manda a cada uno por WhatsApp un enlace secreto que solo le revela a quién le toca regalar, con un regalo que se abre entre nieve y destellos. Permite exclusiones, presupuesto y fecha. Tipo sorteo de regalos de Navidad o Secret Santa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE festive and polished, like a good Christmas card
+   IDEA a wrapped present with a gift tag: the tag holds the secret
+   PICTURE red night sky with falling snow and hanging baubles; reveal = big gift that opens in sparkles
+   COLOUR ribbon red dominant, pine green support, gold accent; night is pine-black
+   TYPE Fraunces display, Nunito Sans body. LAYOUT one calm column of cards over a red band */
+:root{color-scheme:light dark;--bg:light-dark(#f8f3ec,#0c1712);--card:light-dark(#fffdfa,#14231b);--ink:light-dark(#22191a,#f4eee5);--mute:light-dark(#6f6460,#a4b3aa);--line:light-dark(#eadfd2,#263a2f);--red:#b3122e;--red2:#7d0b20;--pine:light-dark(#1e5a40,#48a07a);--gold:#d9a93a;--gold2:#f3d27a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0;font-weight:800}
+button,input,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="holly" viewBox="0 0 40 28"><path d="M20 16C14 4 4 6 2 2c2 7-2 9 2 13 3-2 6 1 8 0 1 3 5 3 8 1z" fill="#1e5a40"/><path d="M20 16c6-12 16-10 18-14-2 7 2 9-2 13-3-2-6 1-8 0-1 3-5 3-8 1z" fill="#2a7351"/><circle cx="17" cy="19" r="4" fill="#c8102e"/><circle cx="23" cy="20" r="4" fill="#e0263f"/><circle cx="20" cy="15" r="4" fill="#b3122e"/><circle cx="18.5" cy="13.6" r="1.2" fill="#fff" opacity=".6"/></symbol>
+<radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+</defs></svg>
+
+<style>
+.top{position:relative;overflow:hidden;color:#fff;padding:clamp(32px,5vw,60px) max(5vw,16px) 84px;background:radial-gradient(120% 90% at 80% 0%,#d42a45 0%,var(--red) 40%,var(--red2) 100%)}
+.top .in{max-width:760px;margin:auto;position:relative;z-index:1}
+.top h1{font-size:clamp(38px,7vw,56px);max-width:9em}
+.top h1 em{font-style:normal;color:var(--gold2)}
+.top p{margin:12px 0 0;max-width:30em;font-size:17px;opacity:.92}
+.orn{position:absolute;top:0;right:max(3vw,8px);width:min(300px,38vw);height:100%;z-index:0}
+.orn g{transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.orn g:nth-child(2){animation-delay:-2s}.orn g:nth-child(3){animation-delay:-3.5s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;z-index:1}
+@media(max-width:600px){.orn{width:34vw}.top .in{padding-top:56px}}
+main{max-width:760px;margin:-30px auto 48px;padding:0 max(3vw,12px);position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);margin-bottom:18px;box-shadow:0 1px 0 rgb(255 255 255/.5) inset,0 14px 34px -14px rgb(60 10 20/.28)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.ch svg{width:34px;height:24px;flex:none}
+.card h2{font-size:25px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+label{display:block;font-size:14px;font-weight:800;margin-bottom:5px}
+input,select{width:100%;min-height:46px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .15s}
+input:hover,select:hover{border-color:var(--gold)}
+.grid3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px}
+.row{display:grid;grid-template-columns:30px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.row .n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.x{background:transparent;color:var(--mute);border:1px solid var(--line);width:44px;padding:0}
+.x:hover{color:var(--red);border-color:var(--red)}
+.hd{border-top:0;font-size:13px;color:var(--mute);font-weight:800;padding-bottom:0}
+.add{background:transparent;color:var(--pine);border:2px dashed var(--line);width:100%;margin-top:10px}
+.add:hover{border-color:var(--pine)}
+.go{background:linear-gradient(180deg,#d22a45,var(--red));color:#fff;width:100%;font-size:19px;min-height:60px;margin-top:4px;box-shadow:0 10px 24px -10px var(--red),inset 0 -3px 0 rgb(0 0 0/.18)}
+.go:hover{box-shadow:0 14px 28px -10px var(--red),inset 0 -3px 0 rgb(0 0 0/.18)}
+.err{color:var(--red);font-weight:800;margin:10px 0 0;min-height:1em}
+.count{margin-left:auto;font-size:14px;color:var(--mute);font-weight:700;white-space:nowrap}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}.grid3>:first-child{grid-column:1/-1}
+.row{grid-template-columns:28px minmax(0,1fr) 44px;row-gap:6px}.row .ph,.row .ex{grid-column:2/3}.hd{display:none}}
+</style>
+<header class="top" id="top">
+<canvas class="snow" id="snow1"></canvas>
+<svg class="orn" viewBox="0 0 300 220" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+<g><line x1="60" y1="0" x2="60" y2="96" stroke="#f3d27a" stroke-width="1.5"/><rect x="53" y="92" width="14" height="10" rx="2" fill="#d9a93a"/><circle cx="60" cy="124" r="24" fill="#1e5a40"/><circle cx="60" cy="124" r="24" fill="url(#ball)"/><path d="M38 118q22 10 44 0" stroke="#f3d27a" stroke-width="2.5" fill="none"/></g>
+<g><line x1="160" y1="0" x2="160" y2="46" stroke="#f3d27a" stroke-width="1.5"/><rect x="153" y="42" width="14" height="10" rx="2" fill="#d9a93a"/><circle cx="160" cy="80" r="30" fill="#d9a93a"/><circle cx="160" cy="80" r="30" fill="url(#ball)"/><path d="M160 64l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#fff" opacity=".85"/></g>
+<g><line x1="250" y1="0" x2="250" y2="120" stroke="#f3d27a" stroke-width="1.5"/><rect x="244" y="116" width="12" height="9" rx="2" fill="#d9a93a"/><circle cx="250" cy="144" r="20" fill="#f4eee5"/><circle cx="250" cy="144" r="20" fill="url(#ball)"/><path d="M232 140h36M234 150h32" stroke="#b3122e" stroke-width="3"/></g>
+</svg>
+<div class="in"><h1>Amigo <em>invisible</em></h1><p>Haz el sorteo y manda a cada uno su enlace secreto por WhatsApp. Nadie, ni siquiera tú, sabrá a quién le ha tocado a los demás.</p></div>
+<svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q150 10 320 34T640 28T960 36T1200 22V60H0z" fill="var(--bg)"/></svg>
+</header>
+
+<main id="org">
+<style>
+.cbox{border:2px solid var(--gold)}
+.cform{display:flex;gap:8px;flex-wrap:wrap}
+.cform input{flex:1 1 200px;font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.go2{background:var(--pine);color:#fff;flex:1 1 160px}
+</style>
+<section class="card cbox">
+<div class="ch"><svg><use href="#holly"/></svg><h2>¿Te ha llegado tu código?</h2></div>
+<p class="sub">Si te han mandado un código por WhatsApp, pégalo aquí para abrir tu regalo.</p>
+<form class="cform" id="cf"><input id="ci" placeholder="Pega tu código" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tu código"><button class="btn go2">Abrir mi regalo</button></form>
+<p class="err" id="cerr"></p>
+</section>
+<section class="card">
+<div class="ch"><svg><use href="#holly"/></svg><h2>El grupo</h2></div><p class="sub">Aparecerá en el mensaje y en la tarjeta de cada uno.</p>
+<div class="grid3">
+<div><label for="g">Nombre del sorteo</label><input id="g" placeholder="Navidad en familia"></div>
+<div><label for="b">Presupuesto</label><input id="b" placeholder="20 €"></div>
+<div><label for="d">Día de entrega</label><input id="d" type="date"></div>
+</div>
+</section>
+
+<section class="card">
+<div class="ch"><svg><use href="#holly"/></svg><h2>Participantes</h2><span class="count" id="count"></span></div>
+<p class="sub">El móvil es opcional: si lo pones, el botón abre directamente su chat. En “No le puede tocar” puedes evitar parejas.</p>
+<div class="row hd"><span></span><span>Nombre</span><span class="ph">Móvil</span><span class="ex">No le puede tocar</span><span></span></div>
+<div id="list"></div>
+<button class="btn add" id="addb">+ Añadir persona</button>
+</section>
+
+<section class="card" id="basec">
+<div class="ch"><svg><use href="#holly"/></svg><h2>Enlace de la app</h2></div><p class="sub">Comparte esta app con “cualquiera con el enlace”. Si el enlace que te da es distinto de este, pégalo aquí.</p>
+<label for="base">Enlace compartido</label><input id="base" inputmode="url" placeholder="https://claude.ai/…">
+</section>
+
+<button class="btn go" id="drawb">Hacer el sorteo</button>
+<p class="err" id="err"></p>
+
+<style>
+.res .card{border:2px solid var(--gold);background:linear-gradient(var(--card),var(--card)) padding-box}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:0 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pine),var(--gold));transition:width .4s}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-top:1px dashed var(--line)}
+.pr b{font-size:18px}.pr small{display:block;color:var(--mute)}
+.wa{background:#1fa855;color:#fff}.wa:hover{background:#178f47}
+.wa svg{width:18px;height:18px}
+.cp{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.pr.done b::after{content:"  ✓ enviado";color:var(--pine);font-size:14px;font-family:"Nunito Sans",sans-serif}
+.redo{background:transparent;color:var(--mute);border:1px solid var(--line);margin-top:14px}
+@media(max-width:600px){.pr{grid-template-columns:1fr 1fr}.pr>div{grid-column:1/-1}}
+</style>
+<div class="res hide" id="res"><section class="card">
+<div class="ch"><svg><use href="#holly"/></svg><h2>¡Sorteo hecho!</h2><span class="count" id="sentc"></span></div>
+<p class="sub">Manda a cada uno su enlace. El mensaje no dice ningún nombre: solo se ve al abrir el regalo.</p>
+<div class="prog"><i id="progi" style="width:0"></i></div>
+<div id="plist"></div>
+<button class="btn redo" id="redob">Repetir sorteo</button>
+</section></div>
+</main>
+
+<style>
+#rev{position:relative;overflow:hidden;min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 16px;background:radial-gradient(90% 70% at 50% 35%,#d42a45 0%,var(--red) 45%,var(--red2) 100%)}
+#rev>*{position:relative;z-index:1}#rev .snow{z-index:0}
+#rev h1{font-size:clamp(34px,7vw,54px)}
+#rev .lead{font-size:18px;margin:8px 0 20px;max-width:28em;opacity:.92}
+#stage{position:relative;display:flex;flex-direction:column;align-items:center}
+.box{width:min(260px,68vw);cursor:pointer;background:none;border:0;padding:0;animation:bob 2.4s ease-in-out infinite}
+.open .box{animation:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.box svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 24px rgb(0 0 0/.3))}
+#lid{transition:transform .9s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}
+.open #lid{transform:translate(0,-80px) rotate(-16deg)}
+.glow{position:absolute;top:30%;left:50%;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 0 rgb(243 210 122/.0);transform:translate(-50%,-50%);transition:box-shadow .8s}
+.open .glow{box-shadow:0 0 120px 70px rgb(243 210 122/.45)}
+.spark{position:absolute;top:32%;left:50%;width:10px;height:10px;opacity:0}
+.open .spark{animation:fly 1.2s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1) rotate(200deg)}}
+.tag{position:relative;background:#fffdfa;color:#22191a;border-radius:6px 18px 18px 6px;padding:20px 34px 20px 44px;margin-top:-14px;box-shadow:0 16px 34px rgb(0 0 0/.3);opacity:0;transform:translateY(24px) rotate(-2deg);transition:.6s .45s}
+.tag::before{content:"";position:absolute;left:16px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;border:3px solid var(--gold)}
+.open .tag{opacity:1;transform:rotate(-2deg)}
+.tag .who{font-family:Fraunces,Georgia,serif;font-size:clamp(38px,10vw,60px);font-weight:800;color:var(--red);line-height:1.05}
+.tag small{font-size:15px;color:#6f6460}
+.meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.meta span{background:rgb(0 0 0/.2);border:1px solid rgb(255 255 255/.2);border-radius:99px;padding:6px 16px;white-space:nowrap}
+.hint{margin-top:12px;opacity:.85}
+.new{color:#fff;margin-top:30px;font-size:14px;opacity:.75}
+</style>
+<section id="rev" class="hide">
+<canvas class="snow" id="snow2"></canvas>
+<h1 id="hi">Hola</h1>
+<p class="lead" id="rg"></p>
+<div id="stage">
+<span class="glow"></span><div id="sparks"></div>
+<button class="box" id="boxb" aria-label="Abrir el regalo"><svg viewBox="0 0 200 190">
+<ellipse cx="100" cy="184" rx="78" ry="7" fill="rgb(0 0 0/.22)"/>
+<rect x="28" y="82" width="144" height="100" rx="8" fill="#1e5a40"/>
+<g fill="#fff" opacity=".13"><circle cx="50" cy="105" r="3"/><circle cx="70" cy="135" r="3"/><circle cx="48" cy="160" r="3"/><circle cx="135" cy="110" r="3"/><circle cx="155" cy="145" r="3"/><circle cx="128" cy="165" r="3"/></g>
+<rect x="28" y="82" width="144" height="100" rx="8" fill="url(#sh)"/>
+<rect x="89" y="82" width="22" height="100" fill="#d9a93a"/><rect x="89" y="82" width="5" height="100" fill="#f3d27a"/>
+<g id="lid"><rect x="20" y="60" width="160" height="30" rx="7" fill="#24704f"/><rect x="20" y="60" width="160" height="8" rx="4" fill="#fff" opacity=".12"/><rect x="89" y="60" width="22" height="30" fill="#f3d27a"/>
+<path d="M100 61c-34-40-66-14-40-1 12 6 30 4 40 1z" fill="#d9a93a" stroke="#a87b1c" stroke-width="2"/><path d="M100 61c34-40 66-14 40-1-12 6-30 4-40 1z" fill="#e7bb52" stroke="#a87b1c" stroke-width="2"/>
+<circle cx="100" cy="60" r="8" fill="#f3d27a" stroke="#a87b1c" stroke-width="2"/></g>
+<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+</svg></button>
+<p class="hint" id="hint">Toca el regalo para descubrirlo</p>
+<div class="tag"><small>Te ha tocado regalar a</small><div class="who" id="who"></div></div>
+</div>
+<div class="meta" id="meta"></div>
+<p class="hint">Guárdalo en secreto 🤫</p>
+<a class="new" href="#" id="newl">Organizar mi propio sorteo</a>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='amigo-invisible-v1',K='regalo-secreto-navidad';
+let st={g:'',b:'',d:'',base:'',people:Array.from({length:8},()=>({n:'',p:'',x:''})),draw:null,sent:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.people)st=Object.assign(st,s)}catch(e){}
+let solo=false;try{solo=window.top===window.self&&/^https?:$/.test(location.protocol)&&!/claude\.ai$/.test(location.hostname)}catch(e){}
+if(solo){st.base=location.href.split('#')[0];document.getElementById('basec').classList.add('hide');document.querySelector('.cbox').classList.add('hide')}
+else if(!st.base)st.base='https://claude.ai/artifact/29ehoFm9KuLshRFpbbEyC9';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let h='s';b.forEach((v,i)=>h+=(v^K.charCodeAt(i%K.length)).toString(16).padStart(2,'0'));return h};
+const dec=h=>{h=h.slice(1);const b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16)^K.charCodeAt(i%K.length);return JSON.parse(new TextDecoder().decode(b))};
+const code=(g,r)=>{const b=new TextEncoder().encode(g+'|'+r);let h='';b.forEach((v,i)=>h+=(v^K.charCodeAt(i%K.length)).toString(16).padStart(2,'0'));return h.toUpperCase()};
+const uncode=h=>{h=h.replace(/^.*regalo-/i,'').toLowerCase().replace(/[^0-9a-f]/g,'');if(h.length<6||h.length%2)throw 0;
+  const b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16)^K.charCodeAt(i%K.length);
+  const[g,r]=new TextDecoder('utf-8',{fatal:true}).decode(b).split('|');if(!g||!r)throw 0;return{g,r}};
+const fdate=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${+dd}/${+m}/${y}`};
+const WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2l-.5-.3z"/></svg>';
+
+function rows(){
+  const names=st.people.map(p=>p.n.trim());
+  $('list').innerHTML=st.people.map((p,i)=>`<div class="row"><span class="n">${i+1}</span>
+  <input data-i="${i}" data-k="n" value="${esc(p.n)}" placeholder="Nombre" aria-label="Nombre ${i+1}">
+  <input class="ph" data-i="${i}" data-k="p" value="${esc(p.p)}" type="tel" placeholder="Móvil (opcional)" aria-label="Móvil ${i+1}">
+  <select class="ex" data-i="${i}" data-k="x" aria-label="No le puede tocar ${i+1}"><option value="">Sin exclusión</option>${names.map((n,j)=>n&&j!==i?`<option ${p.x===n?'selected':''} value="${esc(n)}">${esc(n)}</option>`:'').join('')}</select>
+  <button class="btn x" data-del="${i}" aria-label="Quitar">✕</button></div>`).join('');
+  count();
+}
+function count(){const c=st.people.filter(p=>p.n.trim()).length;$('count').textContent=c+(c===1?' persona':' personas')}
+$('list').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;st.people[i][t.dataset.k]=t.value;if(t.dataset.k!=='p')clearDraw();save();count()});
+$('list').addEventListener('change',e=>{if(e.target.dataset.k==='n')rows()});
+$('list').addEventListener('click',e=>{const i=e.target.closest('[data-del]')?.dataset.del;if(i==null)return;st.people.splice(i,1);clearDraw();save();rows()});
+$('addb').onclick=()=>{st.people.push({n:'',p:'',x:''});save();rows();$('list').querySelector('.row:last-child input').focus()};
+['g','b','d','base'].forEach(k=>{$(k).value=st[k]||'';$(k).addEventListener('input',()=>{st[k]=$(k).value.trim();if(k!=='base')clearDraw();save();if(st.draw)results()})});
+function clearDraw(){if(st.draw){st.draw=null;st.sent=[];$('res').classList.add('hide')}}
+
+function draw(){
+  $('err').textContent='';
+  const ps=st.people.filter(p=>p.n.trim());const n=ps.map(p=>p.n.trim());
+  if(ps.length<2)return $('err').textContent='Hacen falta al menos 2 participantes.';
+  if(new Set(n.map(x=>x.toLowerCase())).size!==n.length)return $('err').textContent='Hay nombres repetidos: añade una inicial para distinguirlos.';
+  if(!/^https?:\/\//.test(st.base))return $('err').textContent='Pega el enlace compartido de la app para que puedan abrir su resultado.';
+  for(let t=0;t<20000;t++){
+    const r=[...n.keys()];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
+    if(r.every((v,i)=>v!==i&&n[v]!==ps[i].x)){st.people=ps;st.draw=r;st.sent=[];save();rows();results();$('res').scrollIntoView({behavior:'smooth'});return}
+  }
+  $('err').textContent='Con esas exclusiones no hay sorteo posible. Quita alguna.';
+}
+function cd(i){const p=st.people;return code(p[i].n.trim(),p[st.draw[i]].n.trim())}
+function link(i){return st.base.split('#')[0]+'#regalo-'+cd(i)}
+function msg(i){const n=st.people[i].n.trim();const how=solo?`🎁 Pincha aquí para abrir tu regalo y descubrir a quién te toca (solo lo verás tú):\n${link(i)}`:`🎁 Para descubrir a quién te toca (solo lo verás tú):\n1. Abre la app: ${link(i)}\n2. En «¿Te ha llegado tu código?» pega este código:\n\n${cd(i)}`;return `🎄 ¡Hola ${n}! Ya está hecho el sorteo del amigo invisible${st.g?' «'+st.g+'»':''}.\n\n${how}${st.b?'\n\n💶 Presupuesto: '+st.b:''}${st.d?'\n📅 Entrega: '+fdate(st.d):''}\n\n¡Shhh, es secreto! 🤫`}
+function prog(){const t=st.people.length,s=st.people.filter((_,i)=>st.sent[i]).length;$('progi').style.width=(t?s/t*100:0)+'%';$('sentc').textContent=`${s} de ${t} enviados`}
+function results(){
+  $('res').classList.remove('hide');
+  $('plist').innerHTML=st.people.map((p,i)=>{const tel=p.p.replace(/\D/g,'');const ph=tel.length===9?'34'+tel:tel;
+  return `<div class="pr ${st.sent[i]?'done':''}"><div><b>${esc(p.n)}</b><small>${p.p?esc(p.p):'Sin móvil: elegirás el chat en WhatsApp'}</small></div>
+  <a class="btn wa" data-s="${i}" href="https://wa.me/${ph}?text=${encodeURIComponent(msg(i))}" target="_blank" rel="noopener">${WA}WhatsApp</a>
+  <button class="btn cp" data-c="${i}">Copiar</button></div>`}).join('');
+  prog();
+}
+$('plist').addEventListener('click',async e=>{const t=e.target.closest('[data-s],[data-c]');if(!t)return;const i=+(t.dataset.s??t.dataset.c);
+  if(t.dataset.c!=null){try{await navigator.clipboard.writeText(msg(i));t.textContent='¡Copiado!'}catch(x){t.textContent='No se pudo'}setTimeout(()=>t.textContent='Copiar',1500)}
+  st.sent[i]=true;save();t.closest('.pr').classList.add('done');prog()});
+$('drawb').onclick=draw;
+$('redob').onclick=()=>{st.draw=null;draw()};
+
+const cols=['#f3d27a','#fff','#2a7351','#ffd5dc','#d9a93a'];
+$('sparks').innerHTML=Array.from({length:26},(_,i)=>{const a=i/26*Math.PI*2,d=110+Math.random()*90;
+  return `<svg class="spark" viewBox="0 0 10 10" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-40).toFixed(0)}px;animation-delay:${(Math.random()*.25).toFixed(2)}s"><path d="M5 0l1.3 3.7L10 5 6.3 6.3 5 10 3.7 6.3 0 5l3.7-1.3z" fill="${cols[i%5]}"/></svg>`}).join('');
+
+function route(){
+  const h=location.hash.slice(1);let o=null;
+  if(/^regalo-/i.test(h)){try{o=uncode(h)}catch(e){}}
+  else if(/^s[0-9a-f]+$/.test(h)){try{o=dec(h)}catch(e){}}
+  show(o);
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();$('cerr').textContent='';
+  try{show(uncode($('ci').value));scrollTo(0,0)}catch(x){$('cerr').textContent='Ese código no es válido. Cópialo entero del mensaje.'}});
+function show(o){
+  $('org').classList.toggle('hide',!!o);$('top').classList.toggle('hide',!!o);$('rev').classList.toggle('hide',!o);
+  if(o){$('hi').textContent='¡Hola, '+o.g+'!';$('rg').textContent='Tu amigo invisible'+(o.t?' de «'+o.t+'»':'')+' te espera dentro del regalo.';
+    $('who').textContent=o.r;$('stage').classList.remove('open');$('hint').classList.remove('hide');
+    $('meta').innerHTML=(o.b?`<span>Presupuesto: ${esc(o.b)}</span>`:'')+(o.d?`<span>Entrega: ${esc(fdate(o.d))}</span>`:'');}
+}
+$('boxb').onclick=()=>{$('stage').classList.add('open');$('hint').classList.add('hide')};
+$('newl').onclick=e=>{e.preventDefault();$('ci').value='';if(location.hash)location.hash='';show(null)};
+window.addEventListener('hashchange',route);
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(c){const x=c.getContext('2d');let f=[],W,H;
+  const size=()=>{const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    f=Array.from({length:Math.round(W*H/9000)+20},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,s:Math.random()*.6+.3,w:Math.random()*6}))};
+  const ro=new ResizeObserver(()=>{size();if(still)tick(0)});ro.observe(c);
+  const tick=t=>{if(W&&c.offsetParent!==null){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';
+    for(const p of f){if(!still){p.y+=p.s;p.x+=Math.sin(t/1600+p.w)*.3;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
+    if(!still)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick)}
+snow($('snow1'));snow($('snow2'));
+
+rows();if(st.draw)results();route();
+}
+</script>
+</body></html>
